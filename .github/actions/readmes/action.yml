@@ -1,0 +1,13 @@
+name: Check DotTape READMEs
+description: Check tracked Markdown links, diagrams, version references and optional public URLs.
+inputs:
+  online:
+    description: Check public HTTPS destinations on a trusted branch.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ONLINE: ${{ inputs.online }}
+      run: python3 "$GITHUB_ACTION_PATH/check.py"

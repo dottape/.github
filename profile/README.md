@@ -1,22 +1,37 @@
 # DotTape
 
-**One story. Two sides.**
+**One story. Two sides.** When there are four minutes left on a tape and two songs you love, which one gets the last word?
 
-Choosing music is a skill we can practise at any age. When there are four minutes left on a tape and two songs you love, which one gets the last word?
+DotTape is an independent project developing `.tape`, a portable format for music in sequence. An artist can build an album around the turn from A to B. A curator can send someone a mixtape that opens offline.
 
-DotTape is an independent project developing `.tape`, an open format for digital cassettes. Artists can write a concept album around the turn from Side A to Side B. Curators can make a mixtape for someone. A single file keeps the music, silences, artwork and credits together.
+[![C30, C60 and C90 tape lengths with 15, 30 and 45 minutes on each side](https://raw.githubusercontent.com/dottape/.github/main/profile/side-lengths.svg)](https://dottape.dev/playground/?example=illustrated)
 
-<p align="center">
-  <a href="https://dottape.dev/playground/?example=illustrated"><img width="520" src="https://raw.githubusercontent.com/dottape/dottape.dev/main/apps/docs/public/cassette.svg" alt="Technical drawing of Harbour Lights, the two-sided DotTape example"></a>
-</p>
+## Make one, play one, build a reader
 
-## Listen, read, contribute
+| Start here | What you can do |
+| --- | --- |
+| [Studio](https://studio.dottape.dev/) | Arrange tracks on two sides and export a file on your device. |
+| [Playground](https://dottape.dev/playground/?example=illustrated) | Inspect a tape, unfold its booklet and check the archive. |
+| [Unstream Web](https://unstream.app/) | Listen to a demo or open a local file in the first compatible player. |
+| [Format repository](https://github.com/dottape/dottape.dev) | Implement the [v0.1 draft](https://dottape.dev/spec/v0.1/) or test [v0.2 portable-alpha1](https://dottape.dev/spec/v0.2/), the experimental FLAC and Opus profile. |
+| [Cloudflare node template](https://github.com/dottape/node-cloudflare) | Run a replica for public releases. Admission to the pilot is separate. |
 
-- [Read the manifesto](https://dottape.dev/manifesto/) and see why we chose an independent standard.
-- [Open the illustrated example](https://dottape.dev/playground/?example=illustrated) to inspect a cassette and unfold its booklet in your browser.
-- [Review the v0.1 draft](https://github.com/dottape/dottape.dev) and [suggest a change](https://github.com/dottape/dottape.dev/issues). We welcome listening notes, translations and small test cases.
+## How a tape travels
 
-The draft is open for public review. Code and documentation licenses are still under discussion.
+```mermaid
+flowchart LR
+  A["Studio or another editor"] --> B["Local .tape"]
+  B --> C["Compatible player"]
+  D["Approved public demos"] --> E["Verified replicas"]
+  E --> F["Download a copy"]
+  F --> C
+```
+
+Most tapes can stay on your device. Only the approved demos appear in the [catalog](https://registry.dottape.dev/). [Network](https://network.dottape.dev/) shows which replicas can serve them. [Open Analytics Live](https://stats.dottape.dev/) separates consented plays by player from complete downloads by node. See the [privacy notice](https://dottape.dev/privacy/).
+
+## Shape the draft
+
+Read the [manifesto](https://dottape.dev/manifesto/), [roadmap](https://dottape.dev/roadmap/) and [governance](https://dottape.dev/governance/). Bring a listening note, a rights question or a small test case to [DotTape Community](https://dottape.dev/community/) or [GitHub Discussions](https://github.com/dottape/dottape.dev/discussions). The draft is open for public review. Code and documentation licenses are still under discussion.
 
 [English](https://dottape.dev/?lang=en) · [Italiano](https://dottape.dev/it/) · [Français](https://dottape.dev/fr/) · [Español](https://dottape.dev/es/) · [For agents](https://dottape.dev/llms.txt)
 
