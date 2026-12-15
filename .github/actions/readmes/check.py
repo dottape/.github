@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path.cwd()
 PUBLIC = {
-    "dottape.dev", "studio.dottape.dev", "stats.dottape.dev", "network.dottape.dev",
+    "dottape.dev", "community.dottape.dev", "studio.dottape.dev", "stats.dottape.dev", "network.dottape.dev",
     "registry.dottape.dev", "unstream.app", "github.com", "raw.githubusercontent.com",
     "mise.jdx.dev", "deploy.workers.cloudflare.com", "developers.cloudflare.com", "dash.cloudflare.com",
     "prometheus.io",
@@ -55,25 +55,33 @@ def check_link(doc, link, tracked, urls):
 
 def check_versions(doc, text):
     # Compare labels with the local source of truth when one is present.
-    expected = {"v0.1", "v0.2", "portable-alpha1"}
+    versions = {"v0.1", "v0.2"}
+    profiles = {"portable-alpha1", "portable-alpha2"}
     found = set(re.findall(r"\bv0\.\d+\b|portable-alpha\d+\b", text))
+    spec = ROOT / "spec"
+    if doc in (Path("README.md"), Path("apps/studio/README.md")) and spec.is_dir():
+        drafts = {p.parent.name for p in spec.glob("v*/index.md")}
+        if drafts != versions:
+            raise ValueError(f"review draft inventory {sorted(drafts)}")
+        schema = json.loads((spec / "v0.2/manifest.schema.json").read_text())
+        if set(schema["properties"]["profile"].get("enum", [])) != profiles:
+            raise ValueError("review the portable manifest profiles")
+    elif "portable-alpha2" not in found:
+        # Other repositories may still document only the original audio profile.
+        profiles = {"portable-alpha1"}
+    expected = versions | profiles
     if found != expected:
-        raise ValueError(f"expected v0.1 and v0.2 portable-alpha1, saw {sorted(found)}")
-    if not any("v0.2" in line and re.search("experiment|prototype", line, re.I)
+        raise ValueError(f"expected {sorted(expected)}, saw {sorted(found)}")
+    if not any("v0.2" in line and re.search(r"\bdraft\b|experiment|prototype", line, re.I)
                for line in text.splitlines()):
-        raise ValueError("mark the v0.2 profile as experimental")
+        raise ValueError("mark v0.2 as a draft or prototype")
     if re.search(r"reporting is disabled|uses synthetic listening totals|v0\.2 (?:is )?(?:final|stable)", text, re.I):
         raise ValueError("obsolete status for the public pilot or the draft")
-    if doc == Path("README.md") and Path("spec").is_dir():
-        drafts = {p.parent.name for p in Path("spec").glob("v*/index.md")}
-        if drafts != {v for v in expected if v.startswith("v")}:
-            raise ValueError(f"review draft inventory {sorted(drafts)}")
-        schema = json.loads(Path("spec/v0.2/manifest.schema.json").read_text())
-        if schema["properties"]["profile"]["const"] != "portable-alpha1":
-            raise ValueError("review the portable manifest profile")
-    if Path("tools/format/prepare.mjs").is_file():
-        for term in ("v0.1", "portable-alpha1"):
-            if not any(Path("tools/format").glob(f"dottape-{term}*.tar.gz")):
+    readers = ROOT / "tools/format"
+    if (readers / "prepare.mjs").is_file():
+        # The illustrated reader also handles audio-only tapes.
+        for term in ("v0.1", "portable-alpha2" if "portable-alpha2" in profiles else "portable-alpha1"):
+            if not any(readers.glob(f"dottape-{term}*.tar.gz")):
                 raise ValueError(f"missing pinned reader for {term}")
 
 
