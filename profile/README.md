@@ -1,5 +1,7 @@
 # DotTape
 
+[![Find DotTape on Product Hunt](https://www.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1363658&theme=light)](https://www.producthunt.com/products/dottape)
+
 **One story. Two sides.** When there are four minutes left on a tape and two songs you love, which one gets the last word?
 
 DotTape is an independent project developing `.tape`, a portable format for music in sequence. An artist can build an album around the turn from A to B. A curator can send someone a mixtape that opens offline.

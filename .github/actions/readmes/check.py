@@ -14,7 +14,7 @@ PUBLIC = {
     "dottape.dev", "community.dottape.dev", "studio.dottape.dev", "stats.dottape.dev", "network.dottape.dev",
     "registry.dottape.dev", "unstream.app", "github.com", "raw.githubusercontent.com",
     "mise.jdx.dev", "deploy.workers.cloudflare.com", "developers.cloudflare.com", "dash.cloudflare.com",
-    "prometheus.io",
+    "prometheus.io", "www.producthunt.com",
 }
 
 
