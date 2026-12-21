@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path.cwd()
 PUBLIC = {
     "dottape.dev", "community.dottape.dev", "studio.dottape.dev", "stats.dottape.dev", "network.dottape.dev",
-    "registry.dottape.dev", "unstream.app", "github.com", "raw.githubusercontent.com",
+    "registry.dottape.dev", "api.dottape.dev", "unstream.app", "github.com", "raw.githubusercontent.com",
     "mise.jdx.dev", "deploy.workers.cloudflare.com", "developers.cloudflare.com", "dash.cloudflare.com",
     "prometheus.io", "www.producthunt.com",
 }
