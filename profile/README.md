@@ -18,6 +18,18 @@ DotTape is an independent project developing `.tape`, a portable format for musi
 | [Format repository](https://github.com/dottape/dottape.dev) | Implement the [v0.1 draft](https://dottape.dev/spec/v0.1/) or test [v0.2 portable-alpha1](https://dottape.dev/spec/v0.2/), the experimental FLAC and Opus profile. |
 | [Cloudflare node template](https://github.com/dottape/node-cloudflare) | Run a replica for public releases. Admission to the pilot is separate. |
 
+## Build an app with DotTape
+
+[Unstream](https://unstream.app/) developed and maintains these five open-source kits for DotTape. All five are available under Apache 2.0. You can read a local tape without an account or the Unstream player.
+
+| Kit | What it does |
+| --- | --- |
+| [TapeKit for Swift](https://github.com/dottape/tapekit-swift) | Read both sides and extract audio and artwork on iOS and macOS. |
+| [TapeKit for Kotlin](https://github.com/dottape/tapekit-kotlin) | Read the v0.1 PCM subset on Android, including side timing and booklet artwork. |
+| [TapeKit for JavaScript and TypeScript](https://github.com/dottape/tapekit-js) | Validate a local archive and access the audio and artwork as bytes. |
+| [TapeKit for Qt](https://github.com/dottape/tapekit-qt) | Import tapes on Windows and Linux from C++ using the JavaScript reader offline. |
+| [Account Kit](https://github.com/dottape/account-kit) | Add optional .tape sign-in and registration with OAuth and PKCE in Swift, Kotlin, Qt or TypeScript. |
+
 ## How a tape travels
 
 ```mermaid
@@ -33,7 +45,7 @@ Most tapes can stay on your device. Only the approved demos appear in the [catal
 
 ## Shape the draft
 
-Read the [manifesto](https://dottape.dev/manifesto/), [roadmap](https://dottape.dev/roadmap/) and [governance](https://dottape.dev/governance/). Bring a listening note, a rights question or a small test case to [DotTape Community](https://dottape.dev/community/) or [GitHub Discussions](https://github.com/dottape/dottape.dev/discussions). The draft is open for public review. Code and documentation licenses are still under discussion.
+Read the [manifesto](https://dottape.dev/manifesto/), [roadmap](https://dottape.dev/roadmap/) and [governance](https://dottape.dev/governance/). Bring a listening note, a rights question or a small test case to [DotTape Community](https://dottape.dev/community/) or [GitHub Discussions](https://github.com/dottape/dottape.dev/discussions). The draft is open for public review. Licensing for the format repository and its documentation is still under discussion.
 
 [English](https://dottape.dev/?lang=en) · [Italiano](https://dottape.dev/it/) · [Français](https://dottape.dev/fr/) · [Español](https://dottape.dev/es/) · [For agents](https://dottape.dev/llms.txt)
 
