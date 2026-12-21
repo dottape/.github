@@ -46,6 +46,17 @@ class ReadmeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_link(Path("README.md"), bad, set(), urls)
 
+    def test_api_host_is_exact_and_https_only(self):
+        urls = set()
+        for bad in ("http://api.dottape.dev/", "https://api.dottape.dev.example/",
+                    "https://other.api.dottape.dev/", "https://api.dottape.dev:8443/",
+                    "https://api.dottape.dev@unreviewed.example/", "https://api.dottape.dev/demo.tape"):
+            with self.subTest(link=bad), self.assertRaises(ValueError):
+                check_link(Path("README.md"), bad, set(), urls)
+        link = "https://api.dottape.dev/api/registry/v1/catalog"
+        check_link(Path("README.md"), link, set(), urls)
+        self.assertEqual(urls, {link})
+
     def test_reader_archive_matches_latest_documented_profile(self):
         with TemporaryDirectory() as tmp, patch("check.ROOT", Path(tmp)):
             readers = Path(tmp, "tools/format")
